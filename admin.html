@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>لوحة التحكم | محطة البن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEFE8;--surface:#F8F9F5;--ink:#1D2619;--mute:#5B6755;--green:#3C5233;--deep:#27361F;--line:#CBD3C3;--on:#F3F6EE;--tag:#DCE4D3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171C15;--surface:#202719;--ink:#E9EEE2;--mute:#A2AE9A;--green:#5F7B52;--deep:#2E3F26;--line:#323C2D;--on:#F3F6EE;--tag:#2B3626}}
+:root[data-theme="dark"]{--bg:#171C15;--surface:#202719;--ink:#E9EEE2;--mute:#A2AE9A;--green:#5F7B52;--deep:#2E3F26;--line:#323C2D;--on:#F3F6EE;--tag:#2B3626}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.brand{font-weight:700;font-size:20px}.brand small{display:block;font-size:11px;font-weight:400;color:var(--mute);letter-spacing:.18em;line-height:1}
+.cartbtn{background:var(--green);color:var(--on);border:0;border-radius:999px;padding:8px 18px;font-weight:500}
+.hero{background:var(--green);color:var(--on);display:grid;gap:28px;padding:48px 20px;justify-items:center;text-align:center}
+.mark{width:168px;height:168px;border-radius:50%;border:2px solid rgba(243,246,238,.5);display:grid;place-items:center;position:relative}
+.mark b{font-size:30px;line-height:1.2;display:block}.mark span{font-size:10px;letter-spacing:.22em;display:block}
+.mark i{position:absolute;width:12px;height:12px;border:solid var(--on);border-width:3px 3px 0 0}
+.mark i:nth-child(1){top:14px;transform:rotate(-45deg)}.mark i:nth-child(2){bottom:14px;transform:rotate(135deg)}
+.mark i:nth-child(3){left:14px;transform:rotate(-135deg)}.mark i:nth-child(4){right:14px;transform:rotate(45deg)}
+.hero h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.3}.hero p{margin:6px auto 0;max-width:34ch;opacity:.88}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.stations{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:18px}
+.stations button{white-space:nowrap;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.stations button[aria-pressed="true"]{background:var(--green);color:var(--on);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.bag{background:var(--deep);color:var(--on);padding:18px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.bag small{opacity:.75}.bag strong{font-size:19px;line-height:1.3}
+.body{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
+.notes{display:flex;flex-wrap:wrap;gap:6px}.notes span{background:var(--tag);border-radius:6px;padding:0 9px;font-size:13px}
+.meta{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.price{font-weight:700;font-size:18px}.price small{font-weight:400;color:var(--mute)}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.add{background:var(--green);color:var(--on);border:0;border-radius:8px;padding:7px 16px}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10}.drawer.open{display:block}
+.panel{position:absolute;top:0;bottom:0;left:0;width:min(400px,100%);background:var(--bg);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:20px}.items{flex:1;overflow:auto;display:grid;gap:10px;align-content:start}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.send{background:var(--green);color:var(--on);border:0;border-radius:10px;padding:12px;font-weight:700}
+.send:disabled{opacity:.45;cursor:not-allowed}.close{background:none;border:0;color:var(--mute);justify-self:start;padding:0}
+.f{display:grid;gap:8px}.f input,.f select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}.err{color:#B3402F;font-size:13px;min-height:1em;margin:0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.pic{width:100%;aspect-ratio:4/3;max-height:70vh;object-fit:cover;display:block}.qty button:disabled{opacity:.4;cursor:not-allowed}h2{margin:0}label{font-size:14px;color:var(--mute);display:grid;gap:4px}.row{gap:8px;flex-wrap:wrap}.card .row .add{padding:6px 12px}
+.lg{background:#fff;border-radius:50%;object-fit:contain;padding:2px;flex:none}.stations button{display:inline-flex;align-items:center;gap:6px}
+</style></head><body>
+<header><div class="brand">لوحة التحكم<small>BEAN STATION</small></div><button class="cartbtn" id="out" hidden>خروج</button></header>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=b=>(b/1000).toFixed(3)+" ر.ع",esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sb=window.CFG&&CFG.url?supabase.createClient(CFG.url,CFG.key):null;
+const app=$("app");let tab="products",rows=[];
+function login(){$("out").hidden=true;app.innerHTML=`<div class="f" style="max-width:360px;margin:30px auto"><h2>دخول المسؤول</h2><input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username"><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><p class="err" id="e" role="alert"></p><button class="send" id="go">دخول</button></div>`;
+  $("go").onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});error?$("e").textContent="بيانات الدخول غير صحيحة":panel()}}
+function panel(){$("out").hidden=false;app.innerHTML=`<div class="stations"><button data-t="products" aria-pressed="${tab==="products"}">المحاصيل</button><button data-t="orders" aria-pressed="${tab==="orders"}">الطلبات</button><button data-t="customers" aria-pressed="${tab==="customers"}">العملاء</button><button data-t="roasters" aria-pressed="${tab==="roasters"}">المحامص</button></div><div id="body"></div>`;
+  app.querySelector(".stations").onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;panel()}};({products,orders,customers,roasters})[tab]();newCount()}
+async function products(){
+  const{data,error}=await sb.from("products").select("*").order("roaster").order("name");
+  if(error){$("body").textContent="تعذّر التحميل";return}rows=data;
+  $("body").innerHTML=`<button class="add" id="new">+ إضافة محصول</button><div id="form"></div><div class="grid" style="margin-top:16px">${rows.map(p=>`<article class="card">${p.image_url?`<img class="pic" onerror="this.style.display='none'" src="${esc(p.image_url)}" alt="">`:""}<div class="body"><strong>${esc(p.name)}</strong>${p.image_url?`<a class="more" target="_blank" rel="noopener" href="${esc(p.image_url)}">فتح رابط الصورة ›</a>`:""}<div class="meta">${esc(p.roaster)} · ${fmt(p.price_baisa)}${p.visible?"":" · مخفي"}${p.stock<=0?" · نفد":""}</div><div class="qty"><button data-a="stock" data-d="1" data-id="${p.id}" aria-label="زيادة المخزون">+</button><span>المخزون: ${p.stock}</span><button data-a="stock" data-d="-1" data-id="${p.id}" aria-label="إنقاص المخزون">−</button></div><div class="row"><button class="add" data-a="edit" data-id="${p.id}">تعديل</button><button class="add" data-a="vis" data-id="${p.id}">${p.visible?"إخفاء":"إظهار"}</button><button class="add" data-a="del" data-id="${p.id}">حذف</button></div></div></article>`).join("")}</div>`;
+  $("new").onclick=()=>form({});
+  $("body").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=Number(b.dataset.id),p=rows.find(x=>x.id===id),a=b.dataset.a;
+    if(a==="stock"){const{data:s,error:er}=await sb.rpc("adjust_stock",{p_id:id,p_delta:Number(b.dataset.d)});if(!er)b.parentElement.querySelector("span").textContent="المخزون: "+s}
+    else if(a==="vis"){await sb.from("products").update({visible:!p.visible}).eq("id",id);products()}
+    else if(a==="edit")form(p);
+    else if(a==="del"&&confirm("حذف «"+p.name+"» نهائيًا؟")){await sb.from("products").delete().eq("id",id);products()}};
+}
+async function toJpeg(f){try{const b=await createImageBitmap(f),r=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(res=>c.toBlob(res,"image/jpeg",.85))}catch(e){return null}}
+function form(p){
+  $("form").innerHTML=`<div class="card" style="margin-top:14px"><div class="body f"><h2>${p.id?"تعديل محصول":"محصول جديد"}</h2><input id="fr" placeholder="المحمصة" value="${esc(p.roaster)}"><input id="fn" placeholder="اسم المحصول" value="${esc(p.name)}"><input id="fd" placeholder="الوصف" value="${esc(p.description)}"><input id="fo" placeholder="الإيحاءات (افصل بينها بـ -)" value="${esc(p.notes)}"><input id="fb" placeholder="التحضير المقترح" value="${esc(p.brew)}"><input id="fw" placeholder="الوزن" value="${esc(p.weight??"الوزن: 250 جرام")}"><input id="fp" type="number" step="0.001" min="0" placeholder="السعر بالريال العماني" value="${p.price_baisa!=null?p.price_baisa/1000:""}"><input id="fs" type="number" step="1" min="0" placeholder="الكمية في المخزون" value="${p.stock??""}"><label>الصورة<input id="fi" type="file" accept="image/*"></label><input id="fu" dir="ltr" placeholder="أو الصق رابط الصورة هنا" value="${esc(p.image_url)}"><label><span><input type="checkbox" id="fv"${p.visible===false?"":" checked"}> ظاهر للعملاء</span></label><p class="err" id="fe" role="alert"></p><button class="send" id="fsave">حفظ</button></div></div>`;
+  $("form").scrollIntoView({behavior:"smooth"});
+  $("fsave").onclick=async()=>{
+    const price=Math.round(parseFloat($("fp").value)*1000),stock=parseInt($("fs").value,10);
+    if(!$("fr").value.trim()||!$("fn").value.trim()||!(price>=0)||!(stock>=0)){$("fe").textContent="أكمل المحمصة والاسم والسعر والكمية";return}
+    $("fsave").disabled=true;let url=$("fu").value.trim()||null;const f=$("fi").files[0];
+    if(f){const blob=await toJpeg(f);
+      if(!blob){$("fe").textContent="تعذّر قراءة الصورة، جرّب صورة أخرى";$("fsave").disabled=false;return}
+      const path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+      const up=await sb.storage.from("products").upload(path,blob,{contentType:"image/jpeg"});
+      if(up.error){$("fe").textContent="تعذّر رفع الصورة";$("fsave").disabled=false;return}
+      url=sb.storage.from("products").getPublicUrl(path).data.publicUrl}
+    const row={roaster:$("fr").value.trim(),name:$("fn").value.trim(),description:$("fd").value.trim(),notes:$("fo").value.trim(),brew:$("fb").value.trim(),weight:$("fw").value.trim(),price_baisa:price,stock,visible:$("fv").checked,image_url:url};
+    const r=p.id?await sb.from("products").update(row).eq("id",p.id):await sb.from("products").insert(row);
+    if(r.error){$("fe").textContent="تعذّر الحفظ";$("fsave").disabled=false}else products()}
+}
+async function toPng(f){try{const b=await createImageBitmap(f),r=Math.min(1,400/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(res=>c.toBlob(res,"image/png"))}catch(e){return null}}
+async function roasters(){
+  const[a,b]=await Promise.all([sb.from("products").select("roaster"),sb.from("roasters").select("*")]);
+  if(b.error){$("body").textContent="شغّل ملف roasters.sql في Supabase أولًا";return}
+  const L={};(b.data||[]).forEach(r=>L[r.name]=r.logo_url);
+  const names=[...new Set([...(a.data||[]).map(p=>p.roaster),...Object.keys(L)])].sort();
+  $("body").innerHTML=names.map(n=>`<article class="card" style="margin-bottom:12px"><div class="body"><div class="row"><strong>${esc(n)}</strong>${L[n]?`<img class="lg" style="width:48px;height:48px" src="${esc(L[n])}" alt="">`:'<span class="meta">بدون شعار</span>'}</div><label>رفع شعار<input type="file" accept="image/*" data-n="${esc(n)}"></label></div></article>`).join("")||'<p class="meta">أضف محاصيل أولًا.</p>';
+  $("body").onchange=async e=>{const f=e.target.files&&e.target.files[0],n=e.target.dataset.n;if(!f||!n)return;
+    const blob=await toPng(f);if(!blob){alert("تعذّر قراءة الصورة");return}
+    const path="logos/"+Date.now()+".png",up=await sb.storage.from("products").upload(path,blob,{contentType:"image/png"});
+    if(up.error){alert("تعذّر رفع الشعار");return}
+    const r=await sb.from("roasters").upsert({name:n,logo_url:sb.storage.from("products").getPublicUrl(path).data.publicUrl});
+    r.error?alert("تعذّر الحفظ"):roasters()};
+}
+let ofilter="new";
+const OS={new:"جديد",accepted:"مقبول",rejected:"مرفوض"};
+async function newCount(){const{count}=await sb.from("orders").select("id",{count:"exact",head:true}).eq("status","new");const b=document.querySelector('[data-t="orders"]');if(b)b.textContent="الطلبات"+(count?" ("+count+")":"");document.title=(count?"("+count+") ":"")+"لوحة التحكم | محطة البن"}
+async function orders(){
+  const{data,error}=await sb.from("orders").select("*").eq("status",ofilter).order("created_at",{ascending:false}).limit(100);
+  if(error){$("body").textContent="تعذّر التحميل: "+error.message;return}
+  $("body").innerHTML=`<div class="stations">${Object.keys(OS).map(k=>`<button data-f="${k}" aria-pressed="${k===ofilter}">${OS[k]}</button>`).join("")}</div>`+(data.map(o=>`<article class="card" style="margin-bottom:12px"><div class="body"><div class="row"><strong>${esc(o.code)}</strong><span class="meta">${esc(new Date(o.created_at).toLocaleString("ar-OM"))}</span></div><div>${esc(o.customer_name)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div><div class="meta">${esc(o.delivery)}</div><div class="meta">${(o.items||[]).map(l=>esc(l.name)+" × "+Number(l.qty)).join("، ")}</div><div class="row"><span class="price">${fmt(o.total_baisa)}</span>${o.status==="new"?`<span class="row"><button class="add" data-a="acc" data-id="${o.id}">قبول</button><button class="add" data-a="rej" data-id="${o.id}">رفض</button></span>`:`<span class="meta">${OS[o.status]||esc(o.status)}</span>`}</div></div></article>`).join("")||'<p class="meta">لا توجد طلبات هنا.</p>');
+  $("body").onclick=async e=>{const f=e.target.dataset.f;if(f){ofilter=f;orders();return}
+    const b=e.target.closest("[data-a]");if(!b)return;const id=Number(b.dataset.id);
+    if(b.dataset.a==="acc")await sb.rpc("accept_order",{p_id:id});
+    else{if(!confirm("رفض الطلب؟ سيرجع المخزون."))return;await sb.rpc("reject_order",{p_id:id})}
+    await newCount();orders()};
+}
+async function customers(){
+  const{data,error}=await sb.from("orders").select("*").eq("status","accepted").order("created_at",{ascending:false});
+  if(error){$("body").textContent="تعذّر التحميل: "+error.message;return}
+  const m={};
+  data.forEach(o=>{const k=String(o.phone).replace(/\D/g,"")||o.phone,c=m[k]||(m[k]={name:o.customer_name,phone:o.phone,n:0,total:0,items:{}});c.n++;c.total+=o.total_baisa;(o.items||[]).forEach(l=>c.items[l.name]=(c.items[l.name]||0)+Number(l.qty))});
+  $("body").innerHTML=Object.values(m).map(c=>`<article class="card" style="margin-bottom:12px"><div class="body"><strong>${esc(c.name)}</strong><div><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div><div class="meta">عدد الطلبات: ${c.n} · الإجمالي: ${fmt(c.total)}</div><div class="notes">${Object.entries(c.items).map(([n,q])=>`<span>${esc(n)} × ${q}</span>`).join("")}</div></div></article>`).join("")||'<p class="meta">لا يوجد عملاء بعد. العميل يظهر هنا بعد قبول طلبه.</p>';
+}
+setInterval(async()=>{if(!sb||$("out").hidden)return;await newCount();if(tab==="orders")orders()},20000);
+$("out").onclick=async()=>{await sb.auth.signOut();login()};
+(async()=>{if(!sb){app.innerHTML='<p class="meta">اضبط ملف config.js أولًا.</p>';return}
+  const{data}=await sb.auth.getSession();data.session?panel():login()})();
+</script>
+</body></html>
